@@ -16,6 +16,13 @@ hand-wired with hook-up wire. After building, install the firmware with
 > - **Transistor pins:** BC547 is usually C-B-E, 2N3904 / 2N2222 / PN2222A are usually E-B-C. Check your part with its
 >   datasheet or the meter's diode / hFE test before wiring.
 
+## Schematic
+
+<p align="center"><a href="images/RadioBee_P1_schematic.svg"><img src="images/RadioBee_P1_schematic.svg" alt="RadioBee P1 schematic diagram" width="900"></a></p>
+
+The whole circuit on one sheet (click to enlarge). Printable copy: [RadioBee_P1_schematic.pdf](RadioBee_P1_schematic.pdf).
+Sections 3 to 7 below build it one part at a time.
+
 ---
 
 ## 1. Parts list

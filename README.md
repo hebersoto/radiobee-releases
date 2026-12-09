@@ -64,6 +64,11 @@ Parts list, wiring diagrams (RX, TX, PTT, TRRS jack), wire list and checks:
 [docs/BUILD_GUIDE_RadioBee_P1.md](docs/BUILD_GUIDE_RadioBee_P1.md)
 (an HTML copy is attached to each release).
 
+Schematic: [docs/images/RadioBee_P1_schematic.svg](docs/images/RadioBee_P1_schematic.svg)
+(printable PDF: [docs/RadioBee_P1_schematic.pdf](docs/RadioBee_P1_schematic.pdf)).
+
+<p align="center"><a href="docs/images/RadioBee_P1_schematic.svg"><img src="docs/images/RadioBee_P1_schematic.svg" alt="RadioBee P1 schematic diagram" width="700"></a></p>
+
 > **Kits:** parts, unassembled kits and assembled kits will be available at
 > [kp4pra.praprs.com](https://kp4pra.praprs.com/) by December 2026.
 
