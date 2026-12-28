@@ -46,25 +46,20 @@ The update file alone does not start on it.
 - **Mac:** `ls /dev/cu.*` → `/dev/cu.usbserial-0001` or `/dev/cu.SLAB_USBtoUART`.
 - **Linux:** `/dev/ttyUSB0` (your user needs to be in the `dialout` group).
 
-## 3. Method A — Web flasher (easiest, nothing to install)
+## 3. Method A: Web flasher (nothing to install)
 
-Works in **Google Chrome** or **Microsoft Edge** on a computer (not Firefox or Safari, not phones).
+Use Google Chrome or Microsoft Edge on a computer.
 
-1. Open <https://espressif.github.io/esptool-js/>.
-2. Plug in the RadioBee. Set **Baudrate** to `460800` **before** you click **Connect** (the flasher uses it when it
-   connects), then click **Connect** and pick the port. If you get "serial noise or corruption" errors, reload
-   the page and use `115200`.
-3. Under **Program**, keep **one row** only (remove any extra rows):
-   - **Flash Address:** delete the default `0x1000` and type `0x10000`
-   - **File:** `RadioBee_P1_v0.2.42_update_0x10000.bin`
-
-   (Full image instead: address `0x0` and the `full_0x0` file, about 4 MB.)
-4. Click **Program**. The first new line must be `Compressed 1203472 bytes ...` for the update file
-   (`Compressed 4194304 bytes ...` for the full file). If it shows the other number, close the page and check step 3.
-   **Do not click "Erase Flash"**: that wipes your saved settings.
-5. Wait for `Wrote ... at 0x10000` (full file: `at 0x0`) and `Hash of data verified`.
-   If the log says `at 0x1000`, the address was wrong: flash again with the right address.
-6. Click **Disconnect**, then unplug and replug the RadioBee (or press its **EN/RST** button).
+1. Download the file you need (section 1) from the
+   [releases page](https://github.com/hebersoto/radiobee-releases/releases/latest).
+2. Plug in the RadioBee and open <https://espressif.github.io/esptool-js/>.
+3. Set **Baudrate** to `460800`, click **Connect** and pick the RadioBee port.
+   Wait for `Connected to device`. If you get an error, reload the page and try again.
+4. Change **Flash Address** from `0x1000` to `0x10000`, then choose `RadioBee_P1_v0.2.42_update_0x10000.bin`.
+   (Full image: address `0x0` and the `full_0x0` file.)
+5. Click **Program**. Leave **Erase all** unchecked and do not click **Erase Flash**: both erase your settings.
+6. It is done when you see `Hash of data verified` and `Hard resetting via RTS pin`.
+   The RadioBee restarts by itself.
 
 ## 4. Method B — esptool (command line: Windows, Mac, Linux)
 
@@ -132,11 +127,11 @@ esptool resets the board into flash mode by itself and restarts it when it is do
 | "Failed to connect" / "Wrong boot mode detected" | Hold the **BOOT** button on the RadioBee, start flashing, release BOOT when writing starts. |
 | No COM port appears | Install the CP210x (or CH340) driver; try another USB cable (data, not charge-only) or another USB port. |
 | "Port is busy" / "Access denied" | Close PinPoint, PuTTY, Arduino IDE or anything else using that port. |
-| Flashing stops partway | Lower the baud rate to `115200` and try again. |
-| "Serial data stream stopped" / "Invalid head of packet" (serial noise or corruption) | Reload the web flasher, set the baud rate to `115200` **before** Connect, plug the board straight into the computer (no hub), try a short data cable. If the error came after `Wrote ... bytes`, press EN/RST and check the boot text (section 6): the write is usually complete. If the board does not start, flash again. |
+| Web flasher: error on **Connect** ("Invalid head of packet", "Failed to open serial port" and similar) | Reload the page and try again. If it keeps failing, hold **BOOT** while you click Connect, change the USB cable, and plug straight into the computer (no hub). |
+| Flashing stops partway | Set the baud rate to `115200` and flash again. |
 | Board does not start; the flasher log said `at 0x1000` | The file went to the web flasher's default address. Flash the **full** file at `0x0`. |
 | Board does not start after the update file, or it is a new ESP32 | Flash the **full** file at `0x0` (settings go back to defaults). |
-| Web flasher shows no Connect dialog | Use Chrome or Edge on a computer; Firefox and Safari do not support Web Serial. |
+| Web flasher shows no port list | Use Chrome or Edge on a computer. |
 
 ## 9. License and source code
 

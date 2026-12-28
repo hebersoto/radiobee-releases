@@ -76,7 +76,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
   <ol>
     <li><a href="#files">Pick the right file</a></li>
     <li><a href="#need">What you need</a></li>
-    <li><a href="#web">Method A — Web flasher (easiest)</a></li>
+    <li><a href="#web">Method A: Web flasher</a></li>
     <li><a href="#esptool">Method B — esptool (command line)</a></li>
     <li><a href="#fdt">Method C — Flash Download Tool (Windows)</a></li>
     <li><a href="#check">Check that it worked</a></li>
@@ -140,27 +140,22 @@ that address is wrong for both RadioBee files, so always change it.</p></div>
 </ul>
 
 <div class="method">
-<h2 id="web">3. Method A — Web flasher <span class="tag">easiest</span></h2>
-<p>Nothing to install. Works in <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> on a computer
-(not Firefox or Safari, not phones).</p>
+<h2 id="web">3. Method A: Web flasher <span class="tag">nothing to install</span></h2>
+<p>Use Google Chrome or Microsoft Edge on a computer.</p>
 <ol>
-  <li>Open <a href="https://espressif.github.io/esptool-js/">espressif.github.io/esptool-js</a>.</li>
-  <li>Plug in the RadioBee. Set <strong>Baudrate</strong> to <code>460800</code> <strong>before</strong> you click
-    <strong>Connect</strong> (the flasher uses it when it connects), then click <strong>Connect</strong> and pick the port.
-    If you get “serial noise or corruption” errors, reload the page and use <code>115200</code>.</li>
-  <li>Under <strong>Program</strong>, keep <strong>one row</strong> only (remove any extra rows):
-    <ul>
-      <li><strong>Flash Address:</strong> delete the default <code>0x1000</code> and type <code>0x10000</code></li>
-      <li><strong>File:</strong> <code>RadioBee_P1_v0.2.42_update_0x10000.bin</code></li>
-    </ul>
-    (Full image instead: address <code>0x0</code> and the <code>full_0x0</code> file, about 4&nbsp;MB.)</li>
-  <li>Click <strong>Program</strong>. The first new line must be <code>Compressed 1203472 bytes ...</code> for the update file
-    (<code>Compressed 4194304 bytes ...</code> for the full file). If it shows the other number, close the page and check step 3.</li>
-  <li>Wait for <code>Wrote ... at 0x10000</code> (full file: <code>at 0x0</code>) and <code>Hash of data verified</code>.
-    If the log says <code>at 0x1000</code>, the address was wrong: flash again with the right address.</li>
-  <li>Click <strong>Disconnect</strong>, then unplug and replug the RadioBee (or press its <strong>EN/RST</strong> button).</li>
+  <li>Download the file you need (section 1) from the
+    <a href="https://github.com/hebersoto/radiobee-releases/releases/latest">releases page</a>.</li>
+  <li>Plug in the RadioBee and open <a href="https://espressif.github.io/esptool-js/">espressif.github.io/esptool-js</a>.</li>
+  <li>Set <strong>Baudrate</strong> to <code>460800</code>, click <strong>Connect</strong> and pick the RadioBee port.
+    Wait for <code>Connected to device</code>. If you get an error, reload the page and try again.</li>
+  <li>Change <strong>Flash Address</strong> from <code>0x1000</code> to <code>0x10000</code>, then choose
+    <code>RadioBee_P1_v0.2.42_update_0x10000.bin</code>. (Full image: address <code>0x0</code> and the
+    <code>full_0x0</code> file.)</li>
+  <li>Click <strong>Program</strong>. Leave <strong>Erase all</strong> unchecked and do not click
+    <strong>Erase Flash</strong>: both erase your settings.</li>
+  <li>It is done when you see <code>Hash of data verified</code> and <code>Hard resetting via RTS pin</code>.
+    The RadioBee restarts by itself.</li>
 </ol>
-<div class="warn"><p><strong>Do not click “Erase Flash”.</strong> It wipes your saved settings.</p></div>
 </div>
 
 <div class="method">
@@ -223,11 +218,11 @@ BT/BLE Name: RadioBee P1-XXXX</code></pre></li>
   <tr><td>“Failed to connect” / “Wrong boot mode detected”</td><td>Hold the <strong>BOOT</strong> button on the RadioBee, start flashing, release BOOT when writing starts.</td></tr>
   <tr><td>No COM port appears</td><td>Install the CP210x (or CH340) driver; try another USB cable (data, not charge-only) or another USB port.</td></tr>
   <tr><td>“Port is busy” / “Access denied”</td><td>Close PinPoint, PuTTY, Arduino IDE or anything else using that port.</td></tr>
-  <tr><td>Flashing stops partway</td><td>Lower the baud rate to <code>115200</code> and try again.</td></tr>
-  <tr><td>“Serial data stream stopped” / “Invalid head of packet” (serial noise or corruption)</td><td>Reload the web flasher, set the baud rate to <code>115200</code> <strong>before</strong> Connect, plug the board straight into the computer (no hub), try a short data cable. If the error came after <code>Wrote ... bytes</code>, press EN/RST and check the boot text (section 6): the write is usually complete. If the board does not start, flash again.</td></tr>
+  <tr><td>Web flasher: error on <strong>Connect</strong> (“Invalid head of packet”, “Failed to open serial port” and similar)</td><td>Reload the page and try again. If it keeps failing, hold <strong>BOOT</strong> while you click Connect, change the USB cable, and plug straight into the computer (no hub).</td></tr>
+  <tr><td>Flashing stops partway</td><td>Set the baud rate to <code>115200</code> and flash again.</td></tr>
   <tr><td>Board does not start; the flasher log said <code>at 0x1000</code></td><td>The file went to the web flasher's default address. Flash the <strong>full</strong> file at <code>0x0</code>.</td></tr>
   <tr><td>Board does not start after the update file, or it is a new ESP32</td><td>Flash the <strong>full</strong> file at <code>0x0</code> (settings go back to defaults).</td></tr>
-  <tr><td>Web flasher shows no Connect dialog</td><td>Use Chrome or Edge on a computer; Firefox and Safari do not support Web Serial.</td></tr>
+  <tr><td>Web flasher shows no port list</td><td>Use Chrome or Edge on a computer.</td></tr>
 </table></div>
 
 <h2 id="license">9. License and source code</h2>
